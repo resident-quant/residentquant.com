@@ -120,10 +120,11 @@ section.blk{padding:112px 0 0}
 .band::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none}
 /* hero: faint dot grid fading out, soft glow behind the video */
 .hero.band::before{background:
-  radial-gradient(60% 50% at 50% 62%,rgba(215,38,61,.07),transparent 70%),
-  radial-gradient(45% 40% at 18% 80%,rgba(10,48,105,.06),transparent 70%),
-  radial-gradient(circle at 1px 1px,rgba(14,21,37,.11) 1px,transparent 1.4px) 0 0/22px 22px;
-  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+  radial-gradient(38% 55% at 8% 18%,rgba(215,38,61,.10),transparent 70%),
+  radial-gradient(40% 50% at 92% 10%,rgba(10,48,105,.10),transparent 70%),
+  radial-gradient(50% 45% at 50% 78%,rgba(10,114,104,.07),transparent 70%),
+  linear-gradient(180deg,#f6f7fa 0%,#fbfbfd 55%,#fff 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
 /* info cards on a soft grey band */
 #product.band{margin-top:72px;padding:96px 0 104px}
 #product.band::before{background:#f4f5f8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -144,7 +145,6 @@ section.blk{padding:112px 0 0}
 #governance .chaps li.on .cn{color:#ff6b7f}
 #governance .chaps .cb{background:rgba(255,255,255,.16)}
 #governance .chaps .cb i{background:#fff}
-#governance + #faq{padding-top:104px}
 
 .kicker{font:500 12.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
 h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;margin:0 0 18px;max-width:18ch;text-wrap:balance}
@@ -213,6 +213,15 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .alert b{font-weight:600}
 
 /* bento */
+.bc.w3{grid-column:1/-1}
+.bc.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:20px 40px}
+.conn-t{display:grid;gap:6px;max-width:380px}
+.conn-t p{margin:0;color:var(--muted);font-size:14.5px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chips li{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font:600 13.5px/1 var(--f-body)}
+.chips li small{font-weight:400;color:var(--faint);margin-left:4px}
+@media (max-width:900px){.bc.conn{grid-template-columns:1fr}.chips{justify-content:flex-start}}
+
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .bc{border:1px solid var(--line);border-radius:18px;background:#fff;padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .bc.w2{grid-column:span 2}
@@ -266,21 +275,13 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .sec h3{font:700 17px/1.25 var(--f-display);margin:14px 0 6px;letter-spacing:-.01em}
 .sec p{margin:0;color:var(--muted);font-size:14.5px}
 
-/* faq */
-.faq{max-width:760px;margin:40px auto 0;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;font:600 17px/1.35 var(--f-body)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 24px/1 var(--f-body);color:var(--faint);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 22px;padding:0 2px;color:var(--muted);max-width:64ch}
 
 /* closing */
-.end{margin:120px 0 0;padding:80px 24px;border-radius:24px;background:var(--ink);color:#fff;text-align:center}
-.end h2{color:#fff;margin:0 auto 14px}
-.end .sub{color:#b9c0cc;margin:0 auto 30px}
+.end{margin:104px 0 0;padding:72px 24px;border-radius:24px;background:radial-gradient(60% 90% at 50% 0%,rgba(215,38,61,.08),transparent 70%),#fff;border:1px solid var(--line);color:var(--ink);text-align:center;box-shadow:0 24px 60px -36px rgba(14,21,37,.25)}
+.end h2{color:var(--ink);margin:0 auto 14px}
+.end .sub{color:var(--muted);margin:0 auto 30px}
 .end .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.end .btn{background:#fff;color:var(--ink)}
+.end .btn{background:var(--ink);color:#fff}
 .end .btn:hover{background:var(--accent);color:#fff}
 .end .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .end .btn.ghost:hover{background:rgba(255,255,255,.08)}
@@ -319,7 +320,6 @@ footer a:hover{color:var(--ink)}
       <a href="#how">How it works</a>
       <a href="#governance">Governance</a>
       <a href="#security">Security</a>
-      <a href="#faq">FAQ</a>
     </div>
     <div class="right">
       <a class="btn" href="/contact/">Get a demo</a>
@@ -429,6 +429,13 @@ footer a:hover{color:var(--ink)}
         </ol>
       </article>
 
+      <article class="bc w3 conn" id="connect">
+        <div class="conn-t"><h3>Connects to what you already use</h3><p>Read-only, inside your own account. Ask us if yours isn't listed.</p></div>
+        <ul class="chips">
+          <li>Postgres</li><li>MySQL</li><li>Snowflake</li><li>BigQuery</li><li>Databricks</li><li class="via">Stripe, HubSpot <small>via your warehouse</small></li>
+        </ul>
+      </article>
+
     </div>
   </section>
 
@@ -447,16 +454,6 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="blk" id="faq">
-    <div class="center"><p class="kicker">FAQ</p><h2>Questions we get asked.</h2></div>
-    <div class="faq">
-      <details><summary>Do I need a dedicated data team?</summary><p>No. We build and look after the data layer for you. Someone on your team owns each metric, which means approving changes to its definition. That takes minutes, not a job.</p></details>
-      <details><summary>Where does my data live?</summary><p>In your own database or warehouse. Queries run there, and we don't keep a copy. Questions to the AI go through your own Anthropic or OpenAI account.</p></details>
-      <details><summary>What do you connect to?</summary><p>Postgres, MySQL, Snowflake, BigQuery and Databricks, plus common tools like Stripe and HubSpot through your warehouse. Ask us if yours isn't listed.</p></details>
-      <details><summary>How long does setup take?</summary><p>About four weeks to the first set of metrics and home pages. You'll see answers on your own data in the first week.</p></details>
-    </div>
-  </section>
-
   <section class="end">
     <h2>Meet your data team.</h2>
     <p class="sub">Book 30 minutes and we'll show it on your own data.</p>
@@ -466,7 +463,7 @@ footer a:hover{color:var(--ink)}
   <footer>
     <a class="logo" href="./" style="font-size:16px"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <span>© 2026</span>
-    <div class="fl"><a href="#product">Product</a><a href="#how">How it works</a><a href="#governance">Governance</a><a href="#security">Security</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
+    <div class="fl"><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
   </footer>
 </main>
 
