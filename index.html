@@ -364,8 +364,13 @@ header.hero .ctas{margin:0}
 @media (max-width:520px){.secg{grid-template-columns:1fr}}
 /* hero product reel */
 .reel{margin:4px 0 40px}
-.reel-frame{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -28px rgba(14,21,37,.35),0 2px 6px rgba(14,21,37,.06);aspect-ratio:1408/836}
-.reel-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.reel-frame{position:relative;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -28px rgba(14,21,37,.35),0 2px 6px rgba(14,21,37,.06);aspect-ratio:1408/836}
+.reel-frame video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.reel-btn{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(14,21,37,.78);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .15s,background .15s}
+.reel-btn:hover,.reel-btn:focus-visible{opacity:1;background:var(--ink)}
+.reel-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reel-btn svg{width:18px;height:18px;fill:currentColor}
+.reel-btn .i-play{display:none}.reel-btn[aria-pressed="true"] .i-play{display:block}.reel-btn[aria-pressed="true"] .i-pause{display:none}
 .reel-cap{margin:12px 2px 0;font-size:14px;color:var(--muted)}
 .reel-cap a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .reel-cap a:hover{text-decoration:underline}
@@ -490,6 +495,7 @@ main section[id],main header[id],main [id]{scroll-margin-top:60px}
       <video id="reel" autoplay muted loop playsinline preload="metadata" poster="/img/hero-demo.jpg" aria-label="A person asks why ad revenue dropped. ResidentQuant answers from governed metrics, then turns the answer into a report and a live dashboard.">
         <source src="/img/hero-demo.mp4" type="video/mp4">
       </video>
+      <button class="reel-btn" id="reelBtn" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
     </figure>
     <p class="reel-cap">One question, answered from governed metrics, then turned into a report and a live dashboard. <a href="/animated-demo/">Watch the full tour &rarr;</a></p>
   </div>
@@ -856,11 +862,15 @@ GROUP BY 1 ORDER BY 1;</pre></details>
 })();
 </script>
 <script>
-/* Respect reduced motion: show the still frame instead of the looping reel */
-(function(){var v=document.getElementById('reel');if(!v)return;
+/* Hero reel: pause/play button (click the video too); starts paused under reduced motion */
+(function(){var v=document.getElementById('reel'),b=document.getElementById('reelBtn');if(!v||!b)return;
+  function sync(){var paused=v.paused;b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Play video':'Pause video')}
+  function toggle(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+  b.addEventListener('click',toggle);v.addEventListener('click',toggle);
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
   var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
-  function apply(){if(m&&m.matches){v.removeAttribute('autoplay');v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-  apply();if(m&&m.addEventListener)m.addEventListener('change',apply);
+  if(m&&m.matches){v.removeAttribute('autoplay');v.pause()}
+  sync();
 })();
 </script>
 </body>
