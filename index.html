@@ -208,6 +208,7 @@ footer a:hover{color:var(--ink)}
     <div class="links">
       <a href="#metrics">Product</a>
       <a href="#how">How it works</a>
+      <a href="#governance">Governance</a>
       <a href="#security">Security</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -336,6 +337,21 @@ footer a:hover{color:var(--ink)}
     </div>
   </section>
 
+  <section class="blk center" id="governance">
+    <p class="kicker">Under the hood</p>
+    <h2>Every change checked, versioned and traced.</h2>
+    <p class="sub">Describe a metric in plain English. We check it against your data, show who will see it, save it as a revision, and trace it back to the source tables.</p>
+    <div class="reel" style="margin-top:44px">
+      <figure class="reel-frame" style="aspect-ratio:1440/860">
+        <video class="rv" muted loop playsinline preload="none" poster="/img/govern-demo.jpg" aria-label="A new metric is described in plain English, checked against the warehouse, saved as revision 1 with the roles that can see it, then traced through the pipeline from source tables to governed metrics.">
+          <source src="/img/govern-demo.mp4" type="video/mp4">
+        </video>
+        <button class="reel-btn" type="button" aria-label="Play video" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+      </figure>
+      <p class="reel-cap">The metrics editor and pipeline map, on sample data.</p>
+    </div>
+  </section>
+
   <section class="blk center" id="security" aria-labelledby="sec-h">
     <p class="kicker">Security</p>
     <h2 id="sec-h">Your data stays where it is.</h2>
@@ -390,13 +406,21 @@ footer a:hover{color:var(--ink)}
 })();
 </script>
 <script>
-/* Hero reel: pause/play; starts paused under reduced motion */
-(function(){var v=document.getElementById('reel'),b=document.getElementById('reelBtn');if(!v||!b)return;
-  function sync(){var p=v.paused;b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Play video':'Pause video')}
-  function toggle(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
-  b.addEventListener('click',toggle);v.addEventListener('click',toggle);v.addEventListener('play',sync);v.addEventListener('pause',sync);
-  var m=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');if(m&&m.matches){v.removeAttribute('autoplay');v.pause()}
-  sync();
+/* Videos: pause/play button (click the video too). The hero autoplays; the others play when scrolled into view. Reduced motion: nothing autoplays. */
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.reel-frame').forEach(function(f){
+    var v=f.querySelector('video'),b=f.querySelector('.reel-btn');if(!v||!b)return;
+    function sync(){var p=v.paused;b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Play video':'Pause video')}
+    function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    function toggle(){v.dataset.user='1';if(v.paused)play();else v.pause()}
+    b.addEventListener('click',toggle);v.addEventListener('click',toggle);v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    if(rm){v.removeAttribute('autoplay');v.pause()}
+    else if(!v.hasAttribute('autoplay')&&'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(v.dataset.user)return;if(e.isIntersecting)play();else v.pause()})},{threshold:.4}).observe(v);
+    }
+    sync();
+  });
 })();
 </script>
 </body>
