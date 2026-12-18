@@ -87,7 +87,8 @@ h1{font:800 clamp(44px,7.4vw,84px)/1 var(--f-display);letter-spacing:-.045em;mar
 .chaps button:hover{color:var(--ink)}
 .chaps .cn{display:block;font:500 11.5px/1 var(--f-mono);color:var(--faint);margin-bottom:5px}
 .chaps .cb{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}
-.chaps .cb i{display:block;height:100%;width:var(--p,0%);background:var(--ink)}
+.chaps .cb i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s ease}
+.chaps li.on .cb i{width:100%}
 .chaps li.on button{color:var(--ink)}
 .chaps li.on .cn{color:var(--accent)}
 @media (max-width:560px){.chaps{gap:6px}.chaps button{font-size:11.5px}.chaps .cn{font-size:10px}}
@@ -118,6 +119,10 @@ section.blk{padding:112px 0 0}
 .hero-pts li::before{content:"";width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--accent-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23d7263d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
 .hero .reel{margin:44px 0 0;max-width:none}
 @media (max-width:900px){.hero-copy{grid-template-columns:1fr}.hero{padding-top:40px}.hero h1{max-width:none}.hero .reel{margin-top:32px}}
+
+/* videos fit inside one screen: width limited by viewport height (nav 64 + chapter row ~56 + margins) */
+.chaps{scroll-margin-top:76px}
+.reel{--fitw:calc((100svh - 64px - 56px - 48px) * 1408 / 836);width:min(100%,var(--fitw));margin-left:auto!important;margin-right:auto!important}
 /* full-bleed section bands */
 .band{position:relative;isolation:isolate}
 .band::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none}
@@ -587,9 +592,8 @@ footer a:hover{color:var(--ink)}
     f.appendChild(sp);
     var ch=f.parentNode.querySelector('.chaps');
     if(ch){var bs=[].slice.call(ch.querySelectorAll('button')),st=bs.map(function(x){return +x.dataset.t});
-      bs.forEach(function(x){x.addEventListener('click',function(){v.dataset.user='1';v.currentTime=+x.dataset.t+0.05;play()})});
-      var upd=function(){var t=v.currentTime,d=v.duration||1;bs.forEach(function(x,i){var a=st[i],b=i+1<st.length?st[i+1]:d,
-        p=t<a?0:t>=b?100:(t-a)/(b-a)*100;x.parentNode.classList.toggle('on',t>=a&&t<b);x.querySelector('.cb').style.setProperty('--p',p+'%')})};
+      bs.forEach(function(x){x.addEventListener('click',function(){v.dataset.user='1';v.currentTime=+x.dataset.t+0.05;play();var r=ch.getBoundingClientRect(),fb=f.getBoundingClientRect().bottom;if(r.top<64||fb>innerHeight)ch.scrollIntoView({block:'start',behavior:'smooth'})})});
+      var upd=function(){var t=v.currentTime,d=v.duration||1;bs.forEach(function(x,i){var a=st[i],b=i+1<st.length?st[i+1]:d;x.parentNode.classList.toggle('on',t>=a&&t<b)})};
       v.addEventListener('timeupdate',upd);v.addEventListener('seeked',upd);upd();}
     if(rm){v.removeAttribute('autoplay');v.pause()}
     else if(!v.hasAttribute('autoplay')&&'IntersectionObserver' in window){
