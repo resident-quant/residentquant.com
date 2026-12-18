@@ -82,8 +82,8 @@ h1{font:800 clamp(44px,7.4vw,84px)/1 var(--f-display);letter-spacing:-.045em;mar
 .reel-btn,.reel-speed{opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 .reel-frame:hover .reel-btn,.reel-frame:hover .reel-speed,.reel-frame:focus-within .reel-btn,.reel-frame:focus-within .reel-speed{opacity:1;transform:none;pointer-events:auto}
 @media (hover:none){.reel-btn,.reel-speed{opacity:.85;transform:none;pointer-events:auto}}
-.chaps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
-.chaps button{width:100%;text-align:left;border:0;background:none;padding:10px 2px 0;cursor:pointer;font:500 14px/1.3 var(--f-body);color:var(--faint);display:block}
+.chaps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.chaps button{width:100%;text-align:left;border:0;background:none;padding:0 2px;cursor:pointer;font:500 14px/1.3 var(--f-body);color:var(--faint);display:block}
 .chaps button:hover{color:var(--ink)}
 .chaps .cn{display:block;font:500 11.5px/1 var(--f-mono);color:var(--faint);margin-bottom:5px}
 .chaps .cb{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:10px;overflow:hidden}
@@ -169,6 +169,43 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .alert{margin:0;padding:14px 18px;background:var(--amber-bg);font-size:13.5px;color:#5c2e06;border-top:1px solid #f3dfbd}
 .alert b{font-weight:600}
 
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.bc{border:1px solid var(--line);border-radius:18px;background:#fff;padding:24px 24px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.bc.w2{grid-column:span 2}
+.bc h3{font:700 20px/1.2 var(--f-display);letter-spacing:-.02em;margin:0}
+.bc>p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
+.mini{margin-top:auto;padding-top:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}
+.nr .who{display:block;font:500 11.5px/1.3 var(--f-mono);color:var(--faint);margin-bottom:6px}
+.nr b{font:800 22px/1 var(--f-display);letter-spacing:-.02em}
+.nr.x b{color:#9aa1ae;text-decoration:line-through;text-decoration-thickness:2px}
+.nr.ok{background:var(--teal-bg);border-color:#b9e2dc}.nr.ok b{color:var(--teal)}
+.chatm{display:grid;gap:8px}
+.chatm .bub{justify-self:end;background:var(--ink);color:#fff;font-size:13px;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:90%}
+.chatm .ans{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 12px}
+.chatm .ans b{color:var(--ink);font-weight:600}
+.chatm .mref{display:block;margin-top:6px}
+.revs{display:grid;gap:8px}
+.rv1{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.rv1 small{flex-basis:100%;font:400 12px/1.3 var(--f-mono);color:var(--faint)}
+.rv1.dim{color:var(--faint)}
+.health2{display:grid;gap:6px}
+.health2>div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.health2 .m{font:400 12.5px var(--f-mono)}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.steps2{list-style:none;margin:0;padding-left:0;padding-right:0;padding-bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps2 li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted);background:var(--soft)}
+.steps2 .n{display:block;font:500 11.5px/1 var(--f-mono);color:var(--accent);margin-bottom:8px}
+.steps2 b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:2px}
+.secl{list-style:none;margin:0;padding-left:0;padding-right:0;padding-bottom:0;display:grid;gap:9px}
+.secl li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:13.5px;color:var(--ink)}
+.secl li::before{content:"";width:14px;height:14px;margin-top:3px;border-radius:50%;background:var(--teal-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a7268' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.sec2 .mini{padding-top:12px}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.bc.w2{grid-column:span 2}}
+@media (max-width:620px){.bento{grid-template-columns:1fr}.bc.w2{grid-column:auto}.nums,.steps2{grid-template-columns:1fr}}
+
 /* security */
 .secg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
 .sec svg{width:24px;height:24px;color:var(--ink)}
@@ -224,7 +261,7 @@ footer a:hover{color:var(--ink)}
   <nav>
     <a class="logo" href="./"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <div class="links">
-      <a href="#metrics">Product</a>
+      <a href="#product">Product</a>
       <a href="#how">How it works</a>
       <a href="#governance">Governance</a>
       <a href="#security">Security</a>
@@ -244,13 +281,13 @@ footer a:hover{color:var(--ink)}
     <p class="lede">Governed metrics and a data scientist for everyone in your company.</p>
 
     <div class="reel">
+      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Ask in plain English<i class="cb"><i></i></i></button></li><li><button type="button" data-t="22.53"><span class="cn">02</span>Turn answers into reports<i class="cb"><i></i></i></button></li><li><button type="button" data-t="34.77"><span class="cn">03</span>Share live dashboards<i class="cb"><i></i></i></button></li></ol>
       <figure class="reel-frame">
         <video id="reel" autoplay muted loop playsinline preload="metadata" poster="/img/hero-demo.jpg" aria-label="A person asks why ad revenue dropped. ResidentQuant answers from governed metrics, then turns the answer into a report and a live dashboard.">
           <source src="/img/hero-demo.mp4" type="video/mp4">
         </video>
         <button class="reel-btn" id="reelBtn" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       </figure>
-      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Ask in plain English<i class="cb"><i></i></i></button></li><li><button type="button" data-t="22.53"><span class="cn">02</span>Turn answers into reports<i class="cb"><i></i></i></button></li><li><button type="button" data-t="34.77"><span class="cn">03</span>Share live dashboards<i class="cb"><i></i></i></button></li></ol>
     </div>
   </header>
 
@@ -259,99 +296,77 @@ footer a:hover{color:var(--ink)}
     <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>Meta</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>Pinterest</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></svg>Amazon</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.001 18.275c-1.353-1.697-2.148-3.184-2.413-4.457-.263-1.027-.16-1.848.291-2.465.477-.71 1.188-1.056 2.121-1.056s1.643.345 2.12 1.063c.446.61.558 1.432.286 2.465-.291 1.298-1.085 2.785-2.412 4.458zm9.601 1.14c-.185 1.246-1.034 2.28-2.2 2.783-2.253.98-4.483-.583-6.392-2.704 3.157-3.951 3.74-7.028 2.385-9.018-.795-1.14-1.933-1.695-3.394-1.695-2.944 0-4.563 2.49-3.927 5.382.37 1.565 1.352 3.343 2.917 5.332-.98 1.085-1.91 1.856-2.732 2.333-.636.344-1.245.558-1.828.609-2.679.399-4.778-2.2-3.825-4.88.132-.345.395-.98.845-1.961l.025-.053c1.464-3.178 3.242-6.79 5.285-10.795l.053-.132.58-1.116c.45-.822.635-1.19 1.351-1.643.346-.21.77-.315 1.246-.315.954 0 1.698.558 2.016 1.007.158.239.345.557.582.953l.558 1.089.08.159c2.041 4.004 3.821 7.608 5.279 10.794l.026.025.533 1.22.318.764c.243.613.294 1.222.213 1.858zm1.22-2.39c-.186-.583-.505-1.271-.9-2.094v-.03c-1.889-4.006-3.642-7.608-5.307-10.844l-.111-.163C15.317 1.461 14.468 0 12.001 0c-2.44 0-3.476 1.695-4.535 3.898l-.081.16c-1.669 3.236-3.421 6.843-5.303 10.847v.053l-.559 1.22c-.21.504-.317.768-.345.847C-.172 20.74 2.611 24 5.98 24c.027 0 .132 0 .265-.027h.372c1.75-.213 3.554-1.325 5.384-3.317 1.829 1.989 3.635 3.104 5.382 3.317h.372c.133.027.239.027.265.027 3.37.003 6.152-3.261 4.802-6.975z"/></svg>Airbnb</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24H.032V12c0-3.314 1.341-6.314 3.504-8.486C5.703 1.344 8.694 0 12 0c3.305 0 6.297 1.344 8.463 3.514 2.164 2.172 3.505 5.172 3.505 8.486s-1.338 6.314-3.505 8.486C18.297 22.656 15.305 24 12 24m2.889-13.137-1.271 2.205h4.418c-.505 2.882-3.018 5.078-6.036 5.078-3.38 0-6.132-2.757-6.132-6.146S8.618 5.854 12 5.854c1.821 0 3.458.801 4.584 2.069l1.143-1.988c-1.493-1.418-3.506-2.29-5.725-2.29-4.6 0-8.332 3.74-8.332 8.355s3.73 8.354 8.332 8.354c4.603 0 8.332-3.739 8.332-8.354 0-.387-.029-.765-.079-1.137z"/></svg>Grammarly</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.926 23.998 0 18.892 5.075.002 24 5.108zM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></svg>Roblox</li></ul>
   </section>
 
-  <section class="blk" id="problem">
-    <div class="split">
-      <div>
-        <p class="kicker">The problem</p>
-        <h2>Same question. Two different numbers.</h2>
-        <p class="sub">Without one agreed definition, every spreadsheet, dashboard and AI chat works out revenue its own way. Meetings turn into arguments about whose number is right.</p>
-      </div>
-      <div class="ask" aria-label="Two people get different answers to the same question; ResidentQuant gives one">
-        <div class="row"><span class="ava" style="background:#0a3069">CF</span><div><p class="q">Founder · "What was revenue last month?"</p><p class="a">$412,300</p><p class="how">from the billing export, before refunds</p></div></div>
-        <div class="row"><span class="ava" style="background:#9a4708">FL</span><div><p class="q">Finance lead · "What was revenue last month?"</p><p class="a">$388,940</p><p class="how">from the warehouse, after refunds and credits</p></div></div>
-        <div class="row fix"><span class="ava" style="background:var(--teal)">RQ</span><div><p class="q">ResidentQuant · one governed definition</p><p class="a">$388,940 net revenue</p><p class="how">metric: net_revenue v3 · owner: Finance lead</p></div></div>
-      </div>
-    </div>
-  </section>
+  <section class="blk" id="product">
+    <div class="center"><p class="kicker">What you get</p><h2>Everything a data team does, done for you.</h2></div>
+    <div class="bento">
 
-  <section class="blk" id="metrics">
-    <div class="feat">
-      <div class="copy">
-        <p class="kicker">Governed metrics</p>
-        <h2>Every metric defined once.</h2>
-        <p class="sub">We build a semantic layer on your data: each metric gets one definition, one owner and a history of every change.</p>
-        <ul class="pts">
-          <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><div><b>One definition, used everywhere</b><span>Answers, reports and dashboards all read the same metric.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><div><b>A named owner for each metric</b><span>Someone on your team approves changes and gets the alert when it breaks.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><div><b>Versioned, with rollback</b><span>See who changed what and why, and undo it in one click.</span></div></li>
-        </ul>
-      </div>
-      <figure class="shot" style="margin:0"><img src="/img/metrics-editor.webp" alt="The metrics editor: a list of governed metrics with definitions, owners and version history" loading="lazy" width="1600" height="922"></figure>
-    </div>
-  </section>
-
-  <section class="blk" id="scientist">
-    <div class="feat rev">
-      <div class="copy">
-        <p class="kicker">Personal data scientist</p>
-        <h2>A data scientist for every person.</h2>
-        <p class="sub">Each person gets a home page with the numbers they care about and an AI data scientist that answers from your governed metrics.</p>
-        <ul class="pts">
-          <li><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b>Ask in plain English</b><span>Get the answer, the chart and the query behind it.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><div><b>A home page that fits the role</b><span>The founder sees revenue and runway. The growth lead sees channels.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><div><b>Answers become reports</b><span>Turn a good answer into a weekly brief or a live dashboard.</span></div></li>
-        </ul>
-      </div>
-      <div class="pages" aria-label="Two example home pages built from the same metrics">
-        <div class="pg">
-          <div class="pg-h"><span class="ava" style="background:#0a3069">CF</span><div>Founder<small>Monday brief</small></div></div>
-          <div class="tile"><div class="l">Net revenue, this month</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
-          <div class="tile"><div class="l">Net revenue retention</div><div class="v">112%</div><div class="d">▲ 3 pt</div></div>
-          <div class="chat"><b>You:</b> Why did expansion slow in March?</div>
-          <span class="mref">= net_revenue · nrr</span>
+      <article class="bc w2">
+        <h3>One number for everyone</h3>
+        <p>Every metric has one definition, so the founder and finance stop arguing about whose revenue is right.</p>
+        <div class="mini nums" aria-hidden="true">
+          <div class="nr x"><span class="who">Billing export</span><b>$412,300</b></div>
+          <div class="nr x"><span class="who">Spreadsheet</span><b>$397,120</b></div>
+          <div class="nr ok"><span class="who">net_revenue v3 · owner: Finance</span><b>$388,940</b></div>
         </div>
-        <div class="pg">
-          <div class="pg-h"><span class="ava" style="background:#0a7268">GL</span><div>Growth lead<small>Monday brief</small></div></div>
+      </article>
+
+      <article class="bc">
+        <h3>A data scientist for each person</h3>
+        <p>Ask in plain English and get the answer, the chart and the query behind it.</p>
+        <div class="mini chatm" aria-hidden="true">
+          <div class="bub">Why did expansion slow in March?</div>
+          <div class="ans"><b>Two accounts downgraded.</b> Without them, expansion grew 4%.<span class="mref">= nrr · expansion_mrr</span></div>
+        </div>
+      </article>
+
+      <article class="bc">
+        <h3>Governed metrics</h3>
+        <p>Each metric has an owner. Every change is checked, versioned and can be rolled back.</p>
+        <div class="mini revs" aria-hidden="true">
+          <div class="rv1"><span class="pill ok">live</span>Revision 12 · trial_to_paid<small>Growth lead · checked</small></div>
+          <div class="rv1 dim">Revision 11 · net_revenue<small>Finance lead · rolled back</small></div>
+        </div>
+      </article>
+
+      <article class="bc">
+        <h3>Always up to date</h3>
+        <p>Every metric is checked each morning. The owner hears about problems first.</p>
+        <div class="mini health2" aria-hidden="true">
+          <div><span class="m">net_revenue</span><span class="pill ok">Fresh · 2h</span></div>
+          <div><span class="m">trial_to_paid</span><span class="pill ok">Fresh · 3h</span></div>
+          <div><span class="m">cac</span><span class="pill warn">Late · 27h</span></div>
+        </div>
+      </article>
+
+      <article class="bc">
+        <h3>Reports and live dashboards</h3>
+        <p>Turn a good answer into a weekly brief or a dashboard that refreshes on its own.</p>
+        <div class="mini tiles2" aria-hidden="true">
+          <div class="tile"><div class="l">Net revenue</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
           <div class="tile"><div class="l">Trial to paid</div><div class="v">18.4%</div><div class="d">▲ 1.2 pt</div></div>
-          <div class="tile"><div class="l">Paid search CAC</div><div class="v">$312</div><div class="d dn">▲ 9%</div></div>
-          <div class="chat"><b>You:</b> Which channel brings the best accounts?</div>
-          <span class="mref">= trial_to_paid · cac</span>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <section class="blk center" id="how">
-    <p class="kicker">How we work with you</p>
-    <h2>Live in four weeks. Nothing to maintain.</h2>
-    <p class="sub">We do the data work. You don't need to hire anyone or run anything.</p>
-    <div class="steps">
-      <div class="step" style="text-align:left"><span class="n">01</span><h3>Connect</h3><p>Give us read-only access to your database or warehouse. Your data stays where it is.</p><span class="t">Day 1</span></div>
-      <div class="step" style="text-align:left"><span class="n">02</span><h3>We build your layer</h3><p>We model your data and define your first metrics with you, each with an owner on your team.</p><span class="t">Weeks 1 to 4</span></div>
-      <div class="step" style="text-align:left"><span class="n">03</span><h3>Everyone asks</h3><p>Each person gets a home page and an AI data scientist. New metrics are a request away.</p><span class="t">From week 4</span></div>
-    </div>
-    <p class="yours"><b>You own:</b> approving metric changes. <b>We handle:</b> modeling, checks and fixes.</p>
-  </section>
+      <article class="bc w2" id="how">
+        <h3>Live in four weeks. Nothing to maintain.</h3>
+        <p>We do the data work. You approve metric changes; we handle modeling, checks and fixes.</p>
+        <ol class="mini steps2" aria-hidden="true">
+          <li><span class="n">Day 1</span><b>Connect</b>Read-only access to your database or warehouse</li>
+          <li><span class="n">Weeks 1 to 4</span><b>We build your layer</b>Your first metrics, each with an owner</li>
+          <li><span class="n">Week 4 on</span><b>Everyone asks</b>Home pages and answers for each person</li>
+        </ol>
+      </article>
 
-  <section class="blk" id="fresh">
-    <div class="feat">
-      <div class="copy">
-        <p class="kicker">Always up to date</p>
-        <h2>Numbers you can trust every morning.</h2>
-        <p class="sub">Every metric is checked each day before anyone looks at it.</p>
-        <ul class="pts">
-          <li><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2"/></svg><div><b>Daily freshness and accuracy checks</b><span>Late or broken data is flagged on the page, not discovered in a meeting.</span></div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><b>Plain-English alerts to the owner</b><span>What broke, which pages it affects, and the fix we propose.</span></div></li>
+      <article class="bc w1 sec2" id="security">
+        <h3>Your data stays where it is</h3>
+        <ul class="mini secl">
+          <li>Queries run in your warehouse. We keep no copy.</li>
+          <li>Read-only on production.</li>
+          <li>Questions go to your own model key.</li>
+          <li>Roles, row-level security and an audit log.</li>
         </ul>
-      </div>
-      <div class="health" aria-label="Example daily metric health check">
-        <div class="hh">Metric health<span>checked 7:00 AM</span></div>
-        <div class="hrow"><span class="m">net_revenue</span><span class="w">Finance lead</span><span class="pill ok">Fresh · 2h</span></div>
-        <div class="hrow"><span class="m">nrr</span><span class="w">Finance lead</span><span class="pill ok">Fresh · 2h</span></div>
-        <div class="hrow"><span class="m">trial_to_paid</span><span class="w">Growth lead</span><span class="pill ok">Fresh · 3h</span></div>
-        <div class="hrow"><span class="m">cac</span><span class="w">Growth lead</span><span class="pill warn">Late · 27h</span></div>
-        <p class="alert"><b>cac is late.</b> Ad spend for yesterday hasn't arrived from Google Ads. 2 pages show yesterday's value with a warning. Suggested fix: re-run the sync.</p>
-      </div>
+      </article>
+
     </div>
   </section>
 
@@ -360,24 +375,13 @@ footer a:hover{color:var(--ink)}
     <h2>Every change checked, versioned and traced.</h2>
     <p class="sub">Describe a metric in plain English. We check it against your data, show who will see it, save it as a revision, and trace it back to the source tables.</p>
     <div class="reel" style="margin-top:44px">
+      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Describe a metric<i class="cb"><i></i></i></button></li><li><button type="button" data-t="7.9"><span class="cn">02</span>Checked before it ships<i class="cb"><i></i></i></button></li><li><button type="button" data-t="21.53"><span class="cn">03</span>Every change is versioned<i class="cb"><i></i></i></button></li><li><button type="button" data-t="26.87"><span class="cn">04</span>Trace every number<i class="cb"><i></i></i></button></li></ol>
       <figure class="reel-frame" >
         <video class="rv" muted loop playsinline preload="none" poster="/img/govern-demo.jpg" aria-label="A new metric is described in plain English, checked against the warehouse, saved as revision 1 with the roles that can see it, then traced through the pipeline from source tables to governed metrics.">
           <source src="/img/govern-demo.mp4" type="video/mp4">
         </video>
         <button class="reel-btn" type="button" aria-label="Play video" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       </figure>
-      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Describe a metric<i class="cb"><i></i></i></button></li><li><button type="button" data-t="7.9"><span class="cn">02</span>Checked before it ships<i class="cb"><i></i></i></button></li><li><button type="button" data-t="21.53"><span class="cn">03</span>Every change is versioned<i class="cb"><i></i></i></button></li><li><button type="button" data-t="26.87"><span class="cn">04</span>Trace every number<i class="cb"><i></i></i></button></li></ol>
-    </div>
-  </section>
-
-  <section class="blk center" id="security" aria-labelledby="sec-h">
-    <p class="kicker">Security</p>
-    <h2 id="sec-h">Your data stays where it is.</h2>
-    <div class="secg" style="text-align:left">
-      <div class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Data stays in your warehouse</h3><p>Queries run in place. We keep no copy.</p></div>
-      <div class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Read-only on production</h3><p>We read your app database. We never write to it.</p></div>
-      <div class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Your own model key</h3><p>Questions go to your Anthropic or OpenAI account.</p></div>
-      <div class="sec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Roles and audit log</h3><p>Row-level security per role. Every query is logged.</p></div>
     </div>
   </section>
 
@@ -402,7 +406,7 @@ footer a:hover{color:var(--ink)}
   <footer>
     <a class="logo" href="./" style="font-size:16px"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <span>© 2026</span>
-    <div class="fl"><a href="#metrics">Product</a><a href="#how">How it works</a><a href="#security">Security</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
+    <div class="fl"><a href="#product">Product</a><a href="#how">How it works</a><a href="#governance">Governance</a><a href="#security">Security</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
   </footer>
 </main>
 
