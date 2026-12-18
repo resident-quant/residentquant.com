@@ -66,19 +66,7 @@ nav .btn{padding:10px 16px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 h1{font:800 clamp(44px,7.4vw,84px)/1 var(--f-display);letter-spacing:-.045em;margin:22px auto 20px;max-width:12ch}
 .lede{font-size:clamp(17px,1.9vw,20px);line-height:1.5;color:var(--muted);max-width:40ch;margin:0 auto 32px}
-.qform{display:flex;max-width:440px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 1px 2px rgba(14,21,37,.05);transition:border-color .15s,box-shadow .15s}
-.qform:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(14,21,37,.06)}
-.qform input[type=email]{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 15px var(--f-body);color:var(--ink);padding:0 16px}
-.qform button{flex:none;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 14.5px/1 var(--f-body);padding:13px 20px;cursor:pointer;transition:background .15s}
-.qform button:hover:not(:disabled){background:var(--accent)}
-.qform button:disabled{opacity:.7;cursor:default}
-.qform.bad{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
-.qform.ok{border-color:var(--teal)}
-.qform.ok button{background:var(--teal)}
-.qnote{margin:14px 0 0;font-size:14px;color:var(--muted)}
-.qnote a{color:var(--ink);font-weight:600;text-decoration:none}
-.qnote a:hover{color:var(--accent)}
-.qnote .er{color:var(--accent)}
+.hero-try{padding:14px 22px;font-size:15px}
 
 /* reel */
 .reel{margin:56px auto 0;max-width:1060px}
@@ -210,7 +198,6 @@ footer a:hover{color:var(--ink)}
   .secg{grid-template-columns:1fr}
   .reel-frame{border-radius:10px}
   nav .right a.plain{display:none}
-  .qform button{padding:12px 14px}
   .end{padding:56px 20px;border-radius:18px}
 }
 </style>
@@ -238,14 +225,7 @@ footer a:hover{color:var(--ink)}
     <span class="eyebrow"><i></i>Governed metrics + a personal AI data scientist</span>
     <h1>Your personal data team.</h1>
     <p class="lede">Governed metrics and a data scientist for everyone in your company. No separate data team needed.</p>
-    <form class="qform" id="qform" novalidate>
-      <label for="qemail" class="sr">Work email</label>
-      <input id="qemail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-      <input type="hidden" name="interest" value="Demo">
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit">Get a demo</button>
-    </form>
-    <p class="qnote" id="qnote" aria-live="polite">or <a href="/live/">try it on sample data &rarr;</a></p>
+    <a class="btn ghost hero-try" href="/live/">Try it on sample data &rarr;</a>
 
     <div class="reel">
       <figure class="reel-frame">
@@ -395,23 +375,6 @@ footer a:hover{color:var(--ink)}
   </footer>
 </main>
 
-<script>
-(function(){
-  var f=document.getElementById('qform'),n=document.getElementById('qnote');if(!f)return;
-  var em=f.querySelector('#qemail'),btn=f.querySelector('button'),idle=n.innerHTML;
-  em.addEventListener('input',function(){f.classList.remove('bad');n.innerHTML=idle});
-  f.addEventListener('submit',function(e){
-    e.preventDefault();var v=em.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){f.classList.add('bad');n.innerHTML='<span class="er">Add a work email we can reply to.</span>';em.focus();return}
-    btn.disabled=true;btn.textContent='Sending…';
-    fetch('/api/contact',{method:'POST',body:new FormData(f)}).then(function(r){return r.ok?r.json():{ok:false}}).then(function(j){
-      if(!j.ok)throw 0;f.classList.add('ok');btn.textContent='Sent ✓';em.disabled=true;
-      n.innerHTML='We reply within one business day. Meanwhile, <a href="/live/">try it on sample data →</a>';
-    }).catch(function(){btn.disabled=false;btn.textContent='Get a demo';
-      n.innerHTML='<span class="er">Could not send.</span> Email <a href="mailto:hello@residentquant.com?subject=Demo&body='+encodeURIComponent('Email: '+v)+'">hello@residentquant.com</a>'});
-  });
-})();
-</script>
 <script>(function(){var n=document.querySelector('.top');var f=function(){n.classList.toggle('scrolled',scrollY>4)};f();addEventListener('scroll',f,{passive:true})})();</script>
 <script>
 /* Same-page links glide to their section */
