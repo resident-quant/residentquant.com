@@ -75,6 +75,10 @@ h1{font:800 clamp(44px,7.4vw,84px)/1 var(--f-display);letter-spacing:-.045em;mar
 .reel-btn svg{width:18px;height:18px;fill:currentColor}
 .reel-btn .i-play,.reel-btn[aria-pressed=true] .i-pause{display:none}
 .reel-btn[aria-pressed=true] .i-play{display:block}
+.reel-speed{position:absolute;left:14px;bottom:14px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(14,21,37,.78)}
+.reel-speed button{border:0;border-radius:999px;background:transparent;color:#c9ced8;font:600 12.5px/1 var(--f-body);padding:9px 11px;cursor:pointer}
+.reel-speed button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.reel-speed button:hover:not([aria-pressed=true]){color:#fff}
 .reel-cap{text-align:center;margin:14px 0 0;font-size:14px;color:var(--faint)}
 .reel-cap a{color:var(--ink);font-weight:600;text-decoration:none}
 
@@ -196,6 +200,8 @@ footer a:hover{color:var(--ink)}
   .pages{grid-template-columns:1fr;padding:14px}
   .secg{grid-template-columns:1fr}
   .reel-frame{border-radius:10px}
+  .reel-btn{width:32px;height:32px;right:8px;bottom:8px}.reel-btn svg{width:14px;height:14px}
+  .reel-speed{left:8px;bottom:8px;padding:2px}.reel-speed button{padding:6px 8px;font-size:11px}
   nav .right a.plain{display:none}
   .end{padding:56px 20px;border-radius:18px}
 }
@@ -415,6 +421,12 @@ footer a:hover{color:var(--ink)}
     function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
     function toggle(){v.dataset.user='1';if(v.paused)play();else v.pause()}
     b.addEventListener('click',toggle);v.addEventListener('click',toggle);v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    var sp=document.createElement('div');sp.className='reel-speed';sp.setAttribute('role','group');sp.setAttribute('aria-label','Playback speed');
+    [0.5,1].forEach(function(r){var x=document.createElement('button');x.type='button';x.textContent=r+'\u00d7';x.setAttribute('aria-label',r+' times speed');
+      x.setAttribute('aria-pressed',r===1?'true':'false');
+      x.addEventListener('click',function(e){e.stopPropagation();v.playbackRate=r;v.defaultPlaybackRate=r;
+        sp.querySelectorAll('button').forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')})});sp.appendChild(x)});
+    f.appendChild(sp);
     if(rm){v.removeAttribute('autoplay');v.pause()}
     else if(!v.hasAttribute('autoplay')&&'IntersectionObserver' in window){
       new IntersectionObserver(function(es){es.forEach(function(e){if(v.dataset.user)return;if(e.isIntersecting)play();else v.pause()})},{threshold:.4}).observe(v);
