@@ -202,7 +202,18 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .secl{list-style:none;margin:0;padding-left:0;padding-right:0;padding-bottom:0;display:grid;gap:9px}
 .secl li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:13.5px;color:var(--ink)}
 .secl li::before{content:"";width:14px;height:14px;margin-top:3px;border-radius:50%;background:var(--teal-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a7268' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
-.sec2 .mini{padding-top:12px}
+.secw{background:linear-gradient(180deg,#fff 0%,#f7fbfa 100%);border-color:#cfe7e3}
+.secw h3{font-size:24px}
+.secg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sx{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sx svg{grid-row:span 2;width:36px;height:36px;padding:8px;border-radius:10px;background:var(--teal-bg);color:var(--teal)}
+.sx b{font-weight:600;font-size:15px}
+.sx span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.steps3{list-style:none;margin:0;padding:16px 0 0;display:grid;gap:8px}
+.steps3 li{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;background:var(--soft)}
+.steps3 .n{order:2;font:500 11.5px/1.6 var(--f-mono);color:var(--accent)}
+@media (max-width:620px){.secg2{grid-template-columns:1fr}}
+
 @media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.bc.w2{grid-column:span 2}}
 @media (max-width:620px){.bento{grid-template-columns:1fr}.bc.w2{grid-column:auto}.nums,.steps2{grid-template-columns:1fr}}
 
@@ -347,24 +358,20 @@ footer a:hover{color:var(--ink)}
         </div>
       </article>
 
-      <article class="bc w2" id="how">
-        <h3>Live in four weeks. Nothing to maintain.</h3>
-        <p>We do the data work. You approve metric changes; we handle modeling, checks and fixes.</p>
-        <ol class="mini steps2" aria-hidden="true">
-          <li><span class="n">Day 1</span><b>Connect</b>Read-only access to your database or warehouse</li>
-          <li><span class="n">Weeks 1 to 4</span><b>We build your layer</b>Your first metrics, each with an owner</li>
-          <li><span class="n">Week 4 on</span><b>Everyone asks</b>Home pages and answers for each person</li>
-        </ol>
+      <article class="bc w2 secw" id="security">
+        <h3>Your data stays where it is</h3>
+        <p>We work inside your systems. Nothing is copied out, nothing on production is changed, and every query is on the record.</p>
+        <div class="mini secg2"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No copy of your data</b><span>Queries run in your warehouse. Nothing is stored on our side.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Read-only on production</b><span>We read your app database. We never write to it.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your own model key</b><span>Questions go to your Anthropic or OpenAI account.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Roles and audit log</b><span>Row-level security per role. Every query is logged.</span></div></div>
       </article>
 
-      <article class="bc w1 sec2" id="security">
-        <h3>Your data stays where it is</h3>
-        <ul class="mini secl">
-          <li>Queries run in your warehouse. We keep no copy.</li>
-          <li>Read-only on production.</li>
-          <li>Questions go to your own model key.</li>
-          <li>Roles, row-level security and an audit log.</li>
-        </ul>
+      <article class="bc" id="how">
+        <h3>Live in four weeks</h3>
+        <p>We do the data work. You approve metric changes.</p>
+        <ol class="mini steps3" aria-hidden="true">
+          <li><span class="n">Day 1</span>Connect, read-only</li>
+          <li><span class="n">Weeks 1–4</span>We build your layer</li>
+          <li><span class="n">Week 4 on</span>Everyone asks</li>
+        </ol>
       </article>
 
     </div>
