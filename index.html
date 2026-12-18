@@ -120,6 +120,16 @@ section.blk{padding:112px 0 0}
 .hero .reel{margin:44px 0 0;max-width:none}
 @media (max-width:900px){.hero-copy{grid-template-columns:1fr}.hero{padding-top:40px}.hero h1{max-width:none}.hero .reel{margin-top:32px}}
 
+
+/* hero v3: copy left, video right */
+.hero-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center}
+.hero-copy{display:block}
+.hero .eyebrow{font-size:clamp(13px,1.05vw,15.5px);padding:8px 14px 8px 12px}
+.hero h1{font-size:clamp(40px,4.4vw,62px);margin:18px 0 16px;max-width:9ch}
+.hero .lede{font-size:clamp(16px,1.35vw,18.5px);max-width:30ch}
+.hero-pts{margin:22px 0 0}
+.hero .reel{margin:0!important;width:100%}
+@media (max-width:980px){.hero-wrap{grid-template-columns:1fr;gap:32px}.hero h1{max-width:none}}
 /* videos fit inside one screen: width limited by viewport height (nav 64 + chapter row ~56 + margins) */
 .chaps{scroll-margin-top:76px}
 .reel{--fitw:calc((100svh - 64px - 56px - 48px) * 1408 / 836);width:min(100%,var(--fitw));margin-left:auto!important;margin-right:auto!important}
@@ -418,18 +428,14 @@ footer a:hover{color:var(--ink)}
   <header class="hero band">
    <div class="hero-wrap">
     <div class="hero-copy">
-      <div class="hc-l">
-        <span class="eyebrow"><i></i><span>Governed metrics <em>+</em> a personal AI data scientist</span></span>
-        <h1>Your personal data team.</h1>
-      </div>
-      <div class="hc-r">
+      <span class="eyebrow"><i></i><span>Governed metrics <em>+</em> a personal AI data scientist</span></span>
+      <h1>Your personal data team.</h1>
       <p class="lede">Governed metrics and a data scientist for everyone in your company.</p>
       <ul class="hero-pts">
         <li>Every metric defined once, with an owner</li>
         <li>Answers, reports and dashboards for each person</li>
         <li>Your data stays in your warehouse</li>
       </ul>
-      </div>
     </div>
     <div class="reel">
       <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Ask in plain English<i class="cb"><i></i></i></button></li><li><button type="button" data-t="22.97"><span class="cn">02</span>Turn answers into reports<i class="cb"><i></i></i></button></li><li><button type="button" data-t="39.57"><span class="cn">03</span>Learns what matters to you<i class="cb"><i></i></i></button></li></ol>
