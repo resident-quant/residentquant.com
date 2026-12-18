@@ -309,6 +309,78 @@ footer a:hover{color:var(--ink)}
   nav .right a.plain{display:none}
   .end{padding:56px 20px;border-radius:18px}
 }
+
+/* privacy modal */
+.pv{width:min(620px,calc(100vw - 32px));max-height:min(80vh,720px);border:1px solid var(--line);border-radius:18px;padding:32px 32px 28px;color:var(--ink);background:#fff;box-shadow:0 40px 100px -30px rgba(14,21,37,.45)}
+.pv::backdrop{background:rgba(14,21,37,.45);backdrop-filter:blur(3px)}
+.pv h2{font:800 30px/1.1 var(--f-display);letter-spacing:-.03em;margin:0 0 4px}
+.pv h3{font:600 15.5px/1.3 var(--f-body);margin:22px 0 6px}
+.pv p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.pv .pv-d{font-size:13.5px;color:var(--faint)}
+.pv a{color:var(--ink)}
+.pv-x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font:400 22px/1 var(--f-body);color:var(--muted);cursor:pointer}
+.pv-x:hover{color:var(--ink)}
+
+/* demo modal */
+.dm{width:min(1000px,calc(100vw - 24px));max-height:calc(100vh - 32px);border:0;border-radius:22px;padding:0;background:#fff;color:var(--ink);box-shadow:0 40px 120px -30px rgba(14,21,37,.55)}
+.dm::backdrop{background:rgba(14,21,37,.5);backdrop-filter:blur(4px)}
+.dm-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.dm-l{padding:36px 32px;background:radial-gradient(70% 60% at 0% 0%,rgba(215,38,61,.10),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(10,48,105,.08),transparent 70%),#f6f7fa;border-right:1px solid var(--line)}
+.dm-l h2{font:800 clamp(30px,3.4vw,42px)/1.04 var(--f-display);letter-spacing:-.035em;margin:0 0 12px}
+.dm-l .lede{font-size:15.5px;color:var(--muted);margin:0}
+.dm-r{padding:32px}
+.dm-x{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font:400 22px/1 var(--f-body);color:var(--muted);cursor:pointer}
+#demo .next{margin-top:24px}
+#demo .chips{justify-content:flex-start}
+#demo .next li{padding:10px 14px}
+@media (max-width:820px){.dm-g{grid-template-columns:1fr}.dm-l{border-right:0;border-bottom:1px solid var(--line);padding:28px 22px}.dm-r{padding:22px}#demo .dm-l .next{display:none}}
+#demo .next{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:10px;max-width:420px}
+#demo .next li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+#demo .next .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--f-body);background:var(--soft);border:1px solid var(--line)}
+#demo .next li:last-child .n{background:var(--accent);border-color:var(--accent);color:#fff}
+#demo .next b{font-weight:600;font-size:15px}
+#demo .next b small{display:block;font:400 13px/1.4 var(--f-body);color:var(--muted)}
+#demo .next .t{font:500 12px/1 var(--f-mono);color:var(--faint)}
+#demo .mail{margin-top:24px;font-size:14.5px;color:var(--muted)}
+#demo .mail a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+#demo .mail button{margin-left:8px;border:1px solid var(--line);background:#fff;border-radius:999px;font:500 12.5px/1 var(--f-body);padding:6px 10px;cursor:pointer;color:var(--muted)}
+#demo .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 30px 70px -40px rgba(14,21,37,.35),0 1px 2px rgba(14,21,37,.04)}
+#demo fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+#demo .lbl{font:600 15px/1.3 var(--f-body);margin:0 0 12px;padding:0}
+#demo .opt{font-weight:400;color:var(--faint);font-size:13px;margin-left:4px}
+#demo .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#demo .cards label{position:relative;display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+#demo .cards input{position:absolute;opacity:0;pointer-events:none}
+#demo .cards .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+#demo .cards .ic svg{width:18px;height:18px}
+#demo .cards b{display:block;font-weight:600;font-size:14.5px}
+#demo .cards small{display:block;font:400 12.5px/1.3 var(--f-mono);color:var(--faint);margin-top:2px}
+#demo .cards label:hover{border-color:#c9ced8}
+#demo .cards label:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+#demo .cards label:has(input:checked) .ic{background:var(--accent);color:#fff}
+#demo .cards label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#demo .chips{display:flex;flex-wrap:wrap;gap:8px}
+#demo .chips label{position:relative;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13.5px;cursor:pointer;background:#fff;transition:all .15s}
+#demo .chips input{position:absolute;opacity:0;pointer-events:none}
+#demo .chips label:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+#demo .chips label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#demo .note{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 15px var(--f-body);color:var(--ink);background:#fff}
+#demo .note:focus,#demo .go input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(14,21,37,.06)}
+#demo .go{display:flex;gap:10px}
+#demo .go input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:400 15px var(--f-body);color:var(--ink)}
+#demo .go input[aria-invalid=true]{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+#demo .go button{border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 15px/1 var(--f-body);padding:0 22px;cursor:pointer;transition:background .15s}
+#demo .go button:hover:not(:disabled){background:var(--accent)}
+#demo .go button:disabled{opacity:.7}
+#demo .err{color:var(--accent);font-size:13.5px;margin:10px 0 0}
+#demo .fine{color:var(--faint);font-size:13px;margin:10px 0 0}
+#demo #done{text-align:center;padding:36px 12px}
+#demo #done .ok{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--teal-bg);color:var(--teal)}
+#demo #done .ok svg{width:26px;height:26px}
+#demo #done h2{font:800 32px/1.1 var(--f-display);letter-spacing:-.03em;margin:0 0 8px}
+#demo #done p{color:var(--muted);margin:0 0 20px}
+#demo #done button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px var(--f-body);cursor:pointer}
+@media (max-width:560px){#demo .cards{grid-template-columns:1fr}#demo .cards label{grid-template-columns:34px 1fr;align-items:center;padding:12px}#demo .go{flex-direction:column}#demo .go button{padding:14px}}
 </style>
 </head>
 <body>
@@ -463,7 +535,7 @@ footer a:hover{color:var(--ink)}
   <footer>
     <a class="logo" href="./" style="font-size:16px"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <span>© 2026</span>
-    <div class="fl"><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
+    <div class="fl"><a href="/contact/">Contact</a><a href="#privacy">Privacy</a><a href="mailto:hello@residentquant.com">hello@residentquant.com</a></div>
   </footer>
 </main>
 
@@ -512,6 +584,130 @@ footer a:hover{color:var(--ink)}
     }
     sync();
   });
+})();
+</script>
+<dialog id="privacy" class="pv" aria-labelledby="pv-h">
+  <button type="button" class="pv-x" aria-label="Close" data-close>&times;</button>
+  <h2 id="pv-h">Privacy</h2>
+  <p class="pv-d">Last updated December 2026</p>
+  <h3>What we collect on this site</h3>
+  <p>If you fill in a form, we receive the email address and message you send. We use it only to reply to you. This site does not use advertising or tracking cookies.</p>
+  <h3>Your company's data</h3>
+  <p>When you become a customer, your data stays in your own database or warehouse. ResidentQuant reads it with read-only access, runs queries in place and does not keep a copy. Questions to the AI go through your own model provider account.</p>
+  <h3>Sharing</h3>
+  <p>We don't sell or share your information with anyone, except service providers we need to run the site and email, such as our hosting provider.</p>
+  <h3>Contact</h3>
+  <p>Questions or deletion requests: <a href="mailto:hello@residentquant.com">hello@residentquant.com</a>.</p>
+</dialog>
+<script>
+/* Privacy opens in a modal */
+(function(){var d=document.getElementById('privacy');if(!d||!d.showModal)return;
+  document.querySelectorAll('a[href="/privacy/"],a[href="#privacy"]').forEach(function(a){a.setAttribute('href','#privacy');
+    a.addEventListener('click',function(e){e.preventDefault();d.showModal()})});
+  d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
+  if(location.hash==='#privacy')d.showModal();
+})();
+</script>
+<dialog id="demo" class="dm" aria-labelledby="dm-h">
+  <button type="button" class="dm-x" aria-label="Close" data-close>&times;</button>
+  <div class="dm-g">
+    <div class="dm-l">
+      <p class="kicker">Get a demo</p>
+      <h2 id="dm-h">See it on your own data.</h2>
+      <p class="lede">Tell us a little about your team. We reply within one business day, and the founders run every call.</p>
+      <ol class="next" aria-label="What happens next">
+        <li><span class="n">1</span><b>Intro call<small>Your questions and your data sources</small></b><span class="t">30 min</span></li>
+        <li><span class="n">2</span><b>Demo<small>ResidentQuant on a mock of your data</small></b><span class="t">Week 1</span></li>
+        <li><span class="n">3</span><b>Pilot<small>Your first metrics, live for your team</small></b><span class="t">4 weeks</span></li>
+      </ol>
+      <p class="mail">Prefer email? <a href="mailto:hello@residentquant.com" id="email">hello@residentquant.com</a><button type="button" id="copy">Copy</button></p>
+    </div>
+    <div class="dm-r">
+      <form id="contact" novalidate>
+        <fieldset>
+          <legend class="lbl">What do you need?</legend>
+          <div class="cards">
+            <label><input type="radio" name="interest" value="Demo" checked><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 9l5 2.5-5 2.5z" fill="currentColor"/><path d="M8 21h8"/></svg></span><span><b>Book a demo</b><small>30 min call</small></span></label>
+            <label><input type="radio" name="interest" value="Pilot"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1 2-1 4-1 5 1 0 3 0 5-1"/><path d="M9 15l-3-3 6-7c3-2 6-2 8-2 0 2 0 5-2 8l-7 6z"/><circle cx="15" cy="9" r="1.6"/></svg></span><span><b>Start a pilot</b><small>4 weeks</small></span></label>
+            <label><input type="radio" name="interest" value="Something else"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><b>Something else</b><small>just ask</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="lbl">Sounds like you? <span class="opt">optional</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="pick" value="Metrics don't match across teams">Metrics don't match</label>
+            <label><input type="checkbox" name="pick" value="No data team yet">No data team yet</label>
+            <label><input type="checkbox" name="pick" value="Dashboards take weeks">Dashboards take weeks</label>
+            <label><input type="checkbox" name="pick" value="Data is spread across tools">Data is everywhere</label>
+            <label><input type="checkbox" name="pick" value="No warehouse yet">No warehouse yet</label>
+          </div>
+          <input class="note" type="text" id="note" aria-label="Anything else" placeholder="Anything else? Your stack, a question">
+        </fieldset>
+        <div>
+          <label class="lbl" for="work" style="display:block">Your work email</label>
+          <div class="go">
+            <input id="work" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            <button type="submit">Send</button>
+          </div>
+          <p class="err" id="err" role="alert" hidden></p>
+          <p class="fine">Goes straight to the founders.</p>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
+      <div id="done" role="status" hidden>
+        <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Sent.</h2>
+        <p>We reply within one business day to <b id="doneTo"></b>.</p>
+        <button type="button" id="again">Send another</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var TO = 'hello@residentquant.com';
+  var f = document.getElementById('contact'), err = document.getElementById('err'), done = document.getElementById('done'), em = document.getElementById('work');
+  em.addEventListener('input', function(){ em.removeAttribute('aria-invalid'); err.hidden = true });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      em.setAttribute('aria-invalid', 'true'); err.textContent = 'Add a work email we can reply to.'; err.hidden = false; em.focus(); return;
+    }
+    var fd = new FormData(f);
+    var picks = fd.getAll('pick'); fd.delete('pick');
+    var note = document.getElementById('note').value.trim();
+    fd.set('message', picks.map(function(p){ return '- ' + p }).concat(note ? ['', note] : []).join('\n'));
+    var want = fd.get('interest') || 'Contact';
+    function mail(){
+      window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('ResidentQuant: ' + want) + '&body=' + encodeURIComponent('Email: ' + email + '\n\n' + fd.get('message'));
+      err.textContent = 'Opening your email app instead. If nothing opens, write to ' + TO + '.'; err.hidden = false;
+    }
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/api/contact', {method: 'POST', body: fd})
+      .then(function(r){ return r.ok ? r.json() : {ok: false} })
+      .then(function(j){
+        btn.disabled = false; btn.textContent = 'Send';
+        if(j.ok){ document.getElementById('doneTo').textContent = email; f.reset(); f.hidden = true; done.hidden = false; done.scrollIntoView({block: 'nearest', behavior: 'smooth'}) }
+        else mail();
+      })
+      .catch(function(){ btn.disabled = false; btn.textContent = 'Send'; mail() });
+  });
+  document.getElementById('again').addEventListener('click', function(){ done.hidden = true; f.hidden = false; em.focus() });
+  document.getElementById('copy').addEventListener('click', function(){
+    var b = this;
+    function ok(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy' }, 1600) }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(TO).then(ok, function(){}) }
+  });
+})();
+</script>
+<script>
+/* Get a demo opens in a modal */
+(function(){var d=document.getElementById('demo');if(!d||!d.showModal)return;
+  function open(e){if(e)e.preventDefault();d.showModal();var w=document.getElementById('work');if(w&&innerWidth>820)setTimeout(function(){w.focus()},50)}
+  document.querySelectorAll('a[href="/contact/"],a[href="#demo"]').forEach(function(a){a.setAttribute('href','#demo');a.addEventListener('click',open)});
+  d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
+  if(location.hash==='#demo')open();
 })();
 </script>
 </body>
