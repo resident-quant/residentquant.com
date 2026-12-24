@@ -238,6 +238,15 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .alert b{font-weight:600}
 
 /* bento */
+.bento.b4{grid-template-columns:1fr 1fr}
+.come{display:grid;gap:8px}
+.come .al{display:flex;align-items:center;gap:8px;border:1px solid #f3dfbd;background:var(--amber-bg);border-radius:10px;padding:8px 12px;font-size:13px;color:#5c2e06}
+.tile.sug{border-style:dashed;border-color:#c9ced8}.tile .v.sm{font-size:16px;margin:3px 0 2px}
+.secc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.sc svg{width:30px;height:30px;padding:7px;border-radius:9px;background:var(--teal-bg);color:var(--teal);flex:none}
+@media (max-width:760px){.bento.b4{grid-template-columns:1fr}}
+
 .bc.w3{grid-column:1/-1}
 .bc.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:40px;align-items:center}
 .bc.one h3,.bc.one>p{grid-column:1}.bc.one .mini{grid-column:2;grid-row:1/3;padding-top:0}
@@ -418,7 +427,6 @@ footer a:hover{color:var(--ink)}
     <a class="logo" href="./"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <div class="links">
       <a href="#product">Product</a>
-      <a href="#how">How it works</a>
       <a href="#governance">Governance</a>
       <a href="#security">Security</a>
     </div>
@@ -461,15 +469,15 @@ footer a:hover{color:var(--ink)}
 
   <section class="blk band" id="product">
     <div class="center"><p class="kicker">What you get</p><h2>Everything a data team does, done for you.</h2></div>
-    <div class="bento">
+    <div class="bento b4">
 
-      <article class="bc w3 one">
+      <article class="bc">
         <h3>One number for everyone</h3>
-        <p>Every metric has one definition, so the founder and finance stop arguing about whose revenue is right.</p>
+        <p>No more arguing over whose number is right.</p>
         <div class="mini nums" aria-hidden="true">
           <div class="nr x"><span class="who">Billing export</span><b>$412,300</b></div>
           <div class="nr x"><span class="who">Spreadsheet</span><b>$397,120</b></div>
-          <div class="nr ok"><span class="who">net_revenue v3 · owner: Finance</span><b>$388,940</b></div>
+          <div class="nr ok"><span class="who">Net revenue</span><b>$388,940</b></div>
         </div>
       </article>
 
@@ -483,45 +491,21 @@ footer a:hover{color:var(--ink)}
       </article>
 
       <article class="bc">
-        <h3>Always up to date</h3>
-        <p>Every metric is checked each morning. The owner hears about problems first.</p>
-        <div class="mini health2" aria-hidden="true">
-          <div><span class="m">net_revenue</span><span class="pill ok">Fresh · 2h</span></div>
-          <div><span class="m">trial_to_paid</span><span class="pill ok">Fresh · 3h</span></div>
-          <div><span class="m">cac</span><span class="pill warn">Late · 27h</span></div>
+        <h3>Answers come to you</h3>
+        <p>Reports, alerts and a page that learns what you care about.</p>
+        <div class="mini come" aria-hidden="true">
+          <div class="al"><span class="pill warn">Alert</span>Paid search CAC up 9% this week</div>
+          <div class="tiles2">
+            <div class="tile"><div class="l">Net revenue</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
+            <div class="tile sug"><div class="l">Suggested for you</div><div class="v sm">Trial to paid</div><div class="d">+ Add</div></div>
+          </div>
         </div>
       </article>
 
-      <article class="bc">
-        <h3>Reports and live dashboards</h3>
-        <p>Turn a good answer into a weekly brief or a dashboard that refreshes on its own.</p>
-        <div class="mini tiles2" aria-hidden="true">
-          <div class="tile"><div class="l">Net revenue</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
-          <div class="tile"><div class="l">Trial to paid</div><div class="v">18.4%</div><div class="d">▲ 1.2 pt</div></div>
-        </div>
-      </article>
-
-      <article class="bc w2 secw" id="security">
+      <article class="bc secw" id="security">
         <h3>Your data stays where it is</h3>
-        <p>We work inside your systems. Nothing is copied out, nothing on production is changed, and every query is on the record.</p>
-        <div class="mini secg2"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No copy of your data</b><span>Queries run in your warehouse. Nothing is stored on our side.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Read-only on production</b><span>We read your app database. We never write to it.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your own model key</b><span>Questions go to your Anthropic or OpenAI account.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Roles and audit log</b><span>Row-level security per role. Every query is logged.</span></div></div>
-      </article>
-
-      <article class="bc" id="how">
-        <h3>Live in four weeks</h3>
-        <p>We do the data work. You approve metric changes.</p>
-        <ol class="mini steps3" aria-hidden="true">
-          <li><span class="n">Day 1</span>Connect, read-only</li>
-          <li><span class="n">Weeks 1–4</span>We build your layer</li>
-          <li><span class="n">Week 4 on</span>Everyone asks</li>
-        </ol>
-      </article>
-
-      <article class="bc w3 conn" id="connect">
-        <div class="conn-t"><h3>Connects to what you already use</h3><p>Read-only, inside your own account. Ask us if yours isn't listed.</p></div>
-        <ul class="chips">
-          <li>Postgres</li><li>MySQL</li><li>Snowflake</li><li>BigQuery</li><li>Databricks</li><li class="via">Stripe, HubSpot <small>via your warehouse</small></li>
-        </ul>
+        <p>We never copy it.</p>
+        <div class="mini secc"><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No copies</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read-only</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your own AI key</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full audit log</span></div></div>
       </article>
 
     </div>
