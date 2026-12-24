@@ -238,7 +238,19 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .alert b{font-weight:600}
 
 /* bento */
+.bento.b4{grid-template-columns:1fr 1fr}
+.come{display:grid;gap:8px}
+.come .al{display:flex;align-items:center;gap:8px;border:1px solid #f3dfbd;background:var(--amber-bg);border-radius:10px;padding:8px 12px;font-size:13px;color:#5c2e06}
+.tile.sug{border-style:dashed;border-color:#c9ced8}.tile .v.sm{font-size:16px;margin:3px 0 2px}
+.secc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px}
+.sc svg{width:30px;height:30px;padding:7px;border-radius:9px;background:var(--teal-bg);color:var(--teal);flex:none}
+@media (max-width:760px){.bento.b4{grid-template-columns:1fr}}
+
 .bc.w3{grid-column:1/-1}
+.bc.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:40px;align-items:center}
+.bc.one h3,.bc.one>p{grid-column:1}.bc.one .mini{grid-column:2;grid-row:1/3;padding-top:0}
+@media (max-width:900px){.bc.one{display:flex}}
 .bc.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:20px 40px}
 .conn-t{display:grid;gap:6px;max-width:380px}
 .conn-t p{margin:0;color:var(--muted);font-size:14.5px}
@@ -268,6 +280,7 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 .rv1{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .rv1 small{flex-basis:100%;font:400 12px/1.3 var(--f-mono);color:var(--faint)}
 .rv1.dim{color:var(--faint)}
+.rv1 .undo{margin-left:auto;font:600 11px/1 var(--f-body);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
 .health2{display:grid;gap:6px}
 .health2>div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .health2 .m{font:400 12.5px var(--f-mono)}
@@ -303,7 +316,7 @@ h2{font:800 clamp(32px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.035em;
 
 /* closing */
 .end{margin:104px 0 0;padding:72px 24px;border-radius:24px;background:radial-gradient(60% 90% at 50% 0%,rgba(215,38,61,.08),transparent 70%),#fff;border:1px solid var(--line);color:var(--ink);text-align:center;box-shadow:0 24px 60px -36px rgba(14,21,37,.25)}
-.end h2{color:var(--ink);margin:0 auto 14px}
+.end h2{color:var(--ink);margin:0 auto 26px}
 .end .sub{color:var(--muted);margin:0 auto 30px}
 .end .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .end .btn{background:var(--ink);color:#fff}
@@ -414,7 +427,6 @@ footer a:hover{color:var(--ink)}
     <a class="logo" href="./"><svg class="mk" viewBox="2 2 42 44" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="none" stroke="currentColor" stroke-width="6.5"/><rect x="33" y="30" width="7" height="14" rx="2" fill="#d7263d"/></svg>Resident<span class="q">Quant</span></a>
     <div class="links">
       <a href="#product">Product</a>
-      <a href="#how">How it works</a>
       <a href="#governance">Governance</a>
       <a href="#security">Security</a>
     </div>
@@ -439,10 +451,10 @@ footer a:hover{color:var(--ink)}
       </ul>
     </div>
     <div class="reel">
-      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Ask in plain English<i class="cb"><i></i></i></button></li><li><button type="button" data-t="22.97"><span class="cn">02</span>Turn answers into reports<i class="cb"><i></i></i></button></li><li><button type="button" data-t="39.57"><span class="cn">03</span>Learns what matters to you<i class="cb"><i></i></i></button></li></ol>
+      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Ask in plain English<i class="cb"><i></i></i></button></li><li><button type="button" data-t="22.97"><span class="cn">02</span>Turn answers into reports<i class="cb"><i></i></i></button></li><li><button type="button" data-t="38.7"><span class="cn">03</span>Learns what matters to you<i class="cb"><i></i></i></button></li></ol>
       <figure class="reel-frame">
         <video id="reel" autoplay muted loop playsinline preload="metadata" poster="/img/hero-demo.jpg?v=7d2cf9b7" aria-label="A person asks why ad revenue dropped. ResidentQuant answers from governed metrics, turns the answer into a shared report, then suggests new metrics on their home page based on what it has learned about them.">
-          <source src="/img/hero-demo.mp4?v=cc96c25b" type="video/mp4">
+          <source src="/img/hero-demo.mp4?v=70dfc3cb" type="video/mp4">
         </video>
         <button class="reel-btn" id="reelBtn" type="button" aria-label="Pause video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       </figure>
@@ -457,76 +469,43 @@ footer a:hover{color:var(--ink)}
 
   <section class="blk band" id="product">
     <div class="center"><p class="kicker">What you get</p><h2>Everything a data team does, done for you.</h2></div>
-    <div class="bento">
+    <div class="bento b4">
 
-      <article class="bc w2">
+      <article class="bc">
         <h3>One number for everyone</h3>
-        <p>Every metric has one definition, so the founder and finance stop arguing about whose revenue is right.</p>
+        <p>No more arguing over whose number is right.</p>
         <div class="mini nums" aria-hidden="true">
           <div class="nr x"><span class="who">Billing export</span><b>$412,300</b></div>
           <div class="nr x"><span class="who">Spreadsheet</span><b>$397,120</b></div>
-          <div class="nr ok"><span class="who">net_revenue v3 · owner: Finance</span><b>$388,940</b></div>
+          <div class="nr ok"><span class="who">Net revenue</span><b>$388,940</b></div>
         </div>
       </article>
 
       <article class="bc">
-        <h3>A data scientist for each person</h3>
-        <p>Ask in plain English and get the answer, the chart and the query behind it.</p>
-        <div class="mini chatm" aria-hidden="true">
-          <div class="bub">Why did expansion slow in March?</div>
-          <div class="ans"><b>Two accounts downgraded.</b> Without them, expansion grew 4%.<span class="mref">= nrr · expansion_mrr</span></div>
-        </div>
-      </article>
-
-      <article class="bc">
-        <h3>Governed metrics</h3>
-        <p>Each metric has an owner. Every change is checked, versioned and can be rolled back.</p>
+        <h3>Every number has a history</h3>
+        <p>Who changed it, when and why.</p>
         <div class="mini revs" aria-hidden="true">
-          <div class="rv1"><span class="pill ok">live</span>Revision 12 · trial_to_paid<small>Growth lead · checked</small></div>
-          <div class="rv1 dim">Revision 11 · net_revenue<small>Finance lead · rolled back</small></div>
+          <div class="rv1"><span class="pill ok">live</span>Trial to paid<small>Growth lead · Tue</small></div>
+          <div class="rv1 dim">Net revenue<span class="undo">Undone</span><small>Finance lead · Mon</small></div>
         </div>
       </article>
 
       <article class="bc">
-        <h3>Always up to date</h3>
-        <p>Every metric is checked each morning. The owner hears about problems first.</p>
-        <div class="mini health2" aria-hidden="true">
-          <div><span class="m">net_revenue</span><span class="pill ok">Fresh · 2h</span></div>
-          <div><span class="m">trial_to_paid</span><span class="pill ok">Fresh · 3h</span></div>
-          <div><span class="m">cac</span><span class="pill warn">Late · 27h</span></div>
+        <h3>Answers come to you</h3>
+        <p>Reports, alerts and a page that learns what you care about.</p>
+        <div class="mini come" aria-hidden="true">
+          <div class="al"><span class="pill warn">Alert</span>Paid search CAC up 9% this week</div>
+          <div class="tiles2">
+            <div class="tile"><div class="l">Net revenue</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
+            <div class="tile sug"><div class="l">Suggested for you</div><div class="v sm">Trial to paid</div><div class="d">+ Add</div></div>
+          </div>
         </div>
       </article>
 
-      <article class="bc">
-        <h3>Reports and live dashboards</h3>
-        <p>Turn a good answer into a weekly brief or a dashboard that refreshes on its own.</p>
-        <div class="mini tiles2" aria-hidden="true">
-          <div class="tile"><div class="l">Net revenue</div><div class="v">$412k</div><div class="d">▲ 8.1%</div></div>
-          <div class="tile"><div class="l">Trial to paid</div><div class="v">18.4%</div><div class="d">▲ 1.2 pt</div></div>
-        </div>
-      </article>
-
-      <article class="bc w2 secw" id="security">
+      <article class="bc secw" id="security">
         <h3>Your data stays where it is</h3>
-        <p>We work inside your systems. Nothing is copied out, nothing on production is changed, and every query is on the record.</p>
-        <div class="mini secg2"><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>No copy of your data</b><span>Queries run in your warehouse. Nothing is stored on our side.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Read-only on production</b><span>We read your app database. We never write to it.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Your own model key</b><span>Questions go to your Anthropic or OpenAI account.</span></div><div class="sx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Roles and audit log</b><span>Row-level security per role. Every query is logged.</span></div></div>
-      </article>
-
-      <article class="bc" id="how">
-        <h3>Live in four weeks</h3>
-        <p>We do the data work. You approve metric changes.</p>
-        <ol class="mini steps3" aria-hidden="true">
-          <li><span class="n">Day 1</span>Connect, read-only</li>
-          <li><span class="n">Weeks 1–4</span>We build your layer</li>
-          <li><span class="n">Week 4 on</span>Everyone asks</li>
-        </ol>
-      </article>
-
-      <article class="bc w3 conn" id="connect">
-        <div class="conn-t"><h3>Connects to what you already use</h3><p>Read-only, inside your own account. Ask us if yours isn't listed.</p></div>
-        <ul class="chips">
-          <li>Postgres</li><li>MySQL</li><li>Snowflake</li><li>BigQuery</li><li>Databricks</li><li class="via">Stripe, HubSpot <small>via your warehouse</small></li>
-        </ul>
+        <p>We never copy it.</p>
+        <div class="mini secc"><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No copies</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read-only</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7a4 4 0 1 1-3.5 6L5 19.5V22H2v-3l6.5-6.5A4 4 0 0 1 15 7zM16.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your own AI key</span></div><div class="sc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full audit log</span></div></div>
       </article>
 
     </div>
@@ -541,10 +520,10 @@ footer a:hover{color:var(--ink)}
       <p class="sub">Describe a metric in plain English. We check it against your data, show who can see it, save it as a revision and trace it to the source tables.</p>
     </div>
     <div class="reel">
-      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Describe a metric<i class="cb"><i></i></i></button></li><li><button type="button" data-t="7.9"><span class="cn">02</span>Checked before it ships<i class="cb"><i></i></i></button></li><li><button type="button" data-t="21.53"><span class="cn">03</span>Every change is versioned<i class="cb"><i></i></i></button></li><li><button type="button" data-t="26.87"><span class="cn">04</span>Trace every number<i class="cb"><i></i></i></button></li></ol>
+      <ol class="chaps" aria-label="Chapters"><li><button type="button" data-t="0"><span class="cn">01</span>Describe a metric<i class="cb"><i></i></i></button></li><li><button type="button" data-t="7.77"><span class="cn">02</span>Checked before it ships<i class="cb"><i></i></i></button></li><li><button type="button" data-t="17.03"><span class="cn">03</span>Every change is versioned<i class="cb"><i></i></i></button></li><li><button type="button" data-t="20.8"><span class="cn">04</span>Trace every number<i class="cb"><i></i></i></button></li></ol>
       <figure class="reel-frame" >
         <video class="rv" muted loop playsinline preload="none" poster="/img/govern-demo.jpg?v=5702464a" aria-label="A new metric is described in plain English, checked against the warehouse, saved as revision 1 with the roles that can see it, then traced through the pipeline from source tables to governed metrics.">
-          <source src="/img/govern-demo.mp4?v=1896c376" type="video/mp4">
+          <source src="/img/govern-demo.mp4?v=6f224a3a" type="video/mp4">
         </video>
         <button class="reel-btn" type="button" aria-label="Play video" aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
       </figure>
@@ -553,7 +532,6 @@ footer a:hover{color:var(--ink)}
 
   <section class="end">
     <h2>Meet your data team.</h2>
-    <p class="sub">Book 30 minutes and we'll show it on your own data.</p>
     <div class="acts"><a class="btn" href="/contact/">Get a demo</a></div>
   </section>
 
